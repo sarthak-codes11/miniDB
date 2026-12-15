@@ -5,8 +5,17 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+# Storage library
+add_library(minidb_storage src/storage/disk_manager.cpp)
+target_include_directories(minidb_storage PUBLIC include)
+
+# CLI demo
 add_executable(minidb src/main.cpp)
-target_compile_options(minidb PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(minidb PRIVATE minidb_storage)
+
+# Tests
 include(FetchContent)
 FetchContent_Declare(
   googletest
@@ -20,6 +29,9 @@ enable_testing()
 include(GoogleTest)
 
 add_executable(page_test tests/storage/page_test.cpp)
-target_include_directories(page_test PRIVATE include)
-target_link_libraries(page_test PRIVATE GTest::gtest_main)
+target_link_libraries(page_test PRIVATE minidb_storage GTest::gtest_main)
 gtest_discover_tests(page_test)
+
+add_executable(disk_manager_test tests/storage/disk_manager_test.cpp)
+target_link_libraries(disk_manager_test PRIVATE minidb_storage GTest::gtest_main)
+gtest_discover_tests(disk_manager_test)
