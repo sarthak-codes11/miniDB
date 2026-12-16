@@ -8,7 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_compile_options(-Wall -Wextra -Wpedantic)
 
 # Storage library
-add_library(minidb_storage src/storage/disk_manager.cpp)
+add_library(minidb_storage src/storage/file.cpp src/storage/disk_manager.cpp)
 target_include_directories(minidb_storage PUBLIC include)
 
 # CLI demo
@@ -31,6 +31,10 @@ include(GoogleTest)
 add_executable(page_test tests/storage/page_test.cpp)
 target_link_libraries(page_test PRIVATE minidb_storage GTest::gtest_main)
 gtest_discover_tests(page_test)
+
+add_executable(file_test tests/storage/file_test.cpp)
+target_link_libraries(file_test PRIVATE minidb_storage GTest::gtest_main)
+gtest_discover_tests(file_test)
 
 add_executable(disk_manager_test tests/storage/disk_manager_test.cpp)
 target_link_libraries(disk_manager_test PRIVATE minidb_storage GTest::gtest_main)
