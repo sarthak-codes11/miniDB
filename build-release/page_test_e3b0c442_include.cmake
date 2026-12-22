@@ -1,0 +1,5 @@
+if(EXISTS "D:/miniDB/build-release/page_test_e3b0c442_tests.cmake")
+  include("D:/miniDB/build-release/page_test_e3b0c442_tests.cmake")
+else()
+  add_test(page_test_NOT_BUILT page_test_NOT_BUILT)
+endif()

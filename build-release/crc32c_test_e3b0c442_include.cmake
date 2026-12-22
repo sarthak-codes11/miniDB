@@ -1,0 +1,5 @@
+if(EXISTS "D:/miniDB/build-release/crc32c_test_e3b0c442_tests.cmake")
+  include("D:/miniDB/build-release/crc32c_test_e3b0c442_tests.cmake")
+else()
+  add_test(crc32c_test_NOT_BUILT crc32c_test_NOT_BUILT)
+endif()

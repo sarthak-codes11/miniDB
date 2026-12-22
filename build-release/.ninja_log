@@ -1,0 +1,8 @@
+# ninja log v7
+45	278	8196670505716364	CMakeFiles/minidb_storage.dir/src/common/crc32c.cpp.obj	d221d87b6be3aa5d
+52	279	8196670505716364	CMakeFiles/minidb_storage.dir/src/storage/page.cpp.obj	2ef8d055853e08c2
+63	1023	8196670505938430	CMakeFiles/minidb_storage.dir/src/storage/disk_manager.cpp.obj	1c49eec422d9fc9f
+58	1666	8196670505885515	CMakeFiles/minidb_storage.dir/src/storage/file.cpp.obj	a317db9db812c37f
+70	1787	8196670506009332	CMakeFiles/storage_bench.dir/benchmarks/storage_bench.cpp.obj	858a3502d9287c46
+1668	1806	8196670521887509	libminidb_storage.a	766922223ad1339f
+1806	1958	8196670523372171	storage_bench.exe	2fa0b3a60a6b907d
